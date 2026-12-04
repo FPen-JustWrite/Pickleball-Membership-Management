@@ -1,0 +1,7 @@
+PICKLEBALL MEMBERSHIP REPORT
+Generated: 2026-12-04 20:45
+======================================================================
+ID: 2 | Name: Posh Luck | Contact: 09123456789 | Email: posh@gmail.com
+Plan: Basic | Start: 2026-12-04 | Expiry: 2027-01-03 | Payment: Unpaid | Status: Active
+----------------------------------------------------------------------
+Total paid-membership revenue: PHP 0.00
