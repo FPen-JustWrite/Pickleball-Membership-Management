@@ -31,7 +31,7 @@ def initialize_database():
                 member_id INTEGER PRIMARY KEY,
                 name TEXT NOT NULL,
                 contact TEXT NOT NULL,
-                email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+                email TEXT NOT NULL COLLATE NOCASE,
                 membership_type TEXT NOT NULL
                     CHECK (membership_type IN ('Basic', 'Premium', 'VIP')),
                 start_date TEXT NOT NULL,
@@ -40,6 +40,50 @@ def initialize_database():
                     CHECK (payment_status IN ('Paid', 'Unpaid'))
             )
         """)
+
+        # Remove the email-only unique index added by older app versions.
+        has_email_unique_constraint = False
+        indexes = connection.execute("PRAGMA index_list(members)").fetchall()
+        for index in indexes:
+            if not index["unique"]:
+                continue
+            quoted_name = '"' + index["name"].replace('"', '""') + '"'
+            columns = [
+                row["name"] for row in connection.execute(
+                    f"PRAGMA index_info({quoted_name})"
+                )
+            ]
+            if columns == ["email"]:
+                if index["origin"] == "c":
+                    connection.execute(f"DROP INDEX {quoted_name}")
+                else:
+                    has_email_unique_constraint = True
+
+        if has_email_unique_constraint:
+            connection.execute("""
+                CREATE TABLE members_without_email_unique (
+                    member_id INTEGER PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    contact TEXT NOT NULL,
+                    email TEXT NOT NULL COLLATE NOCASE,
+                    membership_type TEXT NOT NULL
+                        CHECK (membership_type IN ('Basic', 'Premium', 'VIP')),
+                    start_date TEXT NOT NULL,
+                    expiry_date TEXT NOT NULL,
+                    payment_status TEXT NOT NULL
+                        CHECK (payment_status IN ('Paid', 'Unpaid'))
+                )
+            """)
+            connection.execute("""
+                INSERT INTO members_without_email_unique
+                SELECT member_id, name, contact, email, membership_type,
+                       start_date, expiry_date, payment_status
+                FROM members
+            """)
+            connection.execute("DROP TABLE members")
+            connection.execute(
+                "ALTER TABLE members_without_email_unique RENAME TO members"
+            )
 
 
 def load_members():
@@ -66,6 +110,8 @@ def get_member(member_id):
 
 def add_member(member):
     """Insert a member record into the database."""
+    member = dict(member)
+    member["email"] = str(member["email"]).strip().lower()
     try:
         with get_connection() as connection:
             connection.execute("""
@@ -76,9 +122,6 @@ def add_member(member):
             """, tuple(member[field] for field in FIELDS))
     except sqlite3.IntegrityError as error:
         message = str(error).lower()
-        if "email" in message:
-            raise ValueError(
-                "That email address is already registered.") from error
         if "member_id" in message or "unique" in message:
             raise ValueError("That member ID already exists.") from error
         raise ValueError(f"Could not add member: {error}") from error
@@ -94,6 +137,7 @@ def update_member(member_id, updated_data):
     for field in FIELDS:
         if field in updated_data:
             updated[field] = str(updated_data[field])
+    updated["email"] = updated["email"].strip().lower()
     try:
         with get_connection() as connection:
             connection.execute("""
@@ -108,9 +152,6 @@ def update_member(member_id, updated_data):
                 int(member_id)
             ))
     except sqlite3.IntegrityError as error:
-        if "email" in str(error).lower():
-            raise ValueError(
-                "That email address is already registered.") from error
         raise ValueError(f"Could not update member: {error}") from error
     return True
 
