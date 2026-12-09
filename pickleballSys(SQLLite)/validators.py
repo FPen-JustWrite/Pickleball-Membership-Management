@@ -34,11 +34,4 @@ def validate_member(data, existing_id=None):
     if data["payment_status"] not in ("Paid", "Unpaid"):
         return "Payment status must be Paid or Unpaid."
 
-    for member in storage.get_all_members():
-        # SQLite returns member_id as an integer, while the GUI passes it as text.
-        # Convert both IDs to strings so the current member is excluded during updates.
-        same_member = existing_id is not None and str(
-            member["member_id"]) == str(existing_id)
-        if not same_member and member["email"].strip().lower() == email:
-            return "That email address is already registered."
     return ""
