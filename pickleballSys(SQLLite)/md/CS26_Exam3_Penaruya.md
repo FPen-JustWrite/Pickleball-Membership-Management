@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS members (
 ### 4.4 CRUD Operations
 
 | Operation | Function | SQL Operation | Purpose |
-|---|---|---|
+|---|---|---|---|
 | Create | `add_member(member)` | `INSERT INTO members ...` | Save a new member |
 | Read | `get_all_members()` and `get_member(member_id)` | `SELECT ` | Retrieves all members or one selected member |
 | Update | `update_member(member_id, updated_data)` | `UPDATE members ... WHERE member_id = ?` | Changes an existing member's details |
