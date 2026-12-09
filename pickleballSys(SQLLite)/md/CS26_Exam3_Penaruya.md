@@ -314,13 +314,14 @@ The actual callback depends on which button is being created in build_interface(
 ### 6.1 gui.py
 
 | Function/Method | Purpose |
-| MembershipApp.build_interface() | 	Creates all widgets and layouts, connects signals, applies the stylesheet |
+|---|---|
+| MembershipApp.build_interface() | Creates all widgets and layouts, connects signals, applies the stylesheet |
 | MembershipApp.make_member_data(member_id, start_date=None) | Reads the form into a dictionary and calculates the start and expiry dates |
 | MembershipApp.add_member() | Add workflow |
 | MembershipApp.update_member() | 	Requires a selected member, keeps its start date, recalculates the expiry date, validates, and updates |
 | MembershipApp.delete_member() | Asks for confirmation and deletes the selected member |
 | MembershipApp.select_member() | Fills the form with the selected row's data |
-| MembershipApp.clear_form() | 	Resets the form and the selection |
+| MembershipApp.clear_form() | Resets the form and the selection |
 | MembershipApp.refresh_table() | Applies the search filter, fills the table, and updates the revenue label |
 | MembershipApp.make_backup() / make_report() | Call the file functions and show the result |
 | run_app() | Creates the QApplication and the window and starts the event loop |
@@ -328,6 +329,7 @@ The actual callback depends on which button is being created in build_interface(
 ### 6.2 storage.py
 
 | Funcion | Parameters | Returns | Purpose |
+|---|---|---|---|
 | get_connection() | none | connection | Opens the SQLite database |
 | initialize_ | none | none | Creates the members table if missing |
 | load_members() | none | list of dictionaries | Initializes the database and returns saved members |
@@ -342,6 +344,7 @@ The actual callback depends on which button is being created in build_interface(
 
 ### 6.3 validators.py, files.py, and main.py
 | Function | Purpose |
+|---|---|
 | validators.validate_member(data, existing_id=None) | Returns an empty string if valid, otherwise an error message. existing_id excludes the member being edited from the duplicate-email check. |
 | files.log_activity(message) | Appends a timestamped line to activity_log.txt (mode "a") |
 | files.create_backup() | Copies members.db to members_backup.db using SQLite's backup feature; a new backup replaces the previous one |
