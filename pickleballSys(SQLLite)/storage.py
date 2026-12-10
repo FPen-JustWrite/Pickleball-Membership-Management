@@ -41,7 +41,9 @@ def initialize_database():
             )
         """)
 
-        # Remove the email-only unique index added by older app versions.
+
+
+        
         has_email_unique_constraint = False
         indexes = connection.execute("PRAGMA index_list(members)").fetchall()
         for index in indexes:
@@ -84,6 +86,9 @@ def initialize_database():
             connection.execute(
                 "ALTER TABLE members_without_email_unique RENAME TO members"
             )
+
+
+
 
 
 def load_members():
