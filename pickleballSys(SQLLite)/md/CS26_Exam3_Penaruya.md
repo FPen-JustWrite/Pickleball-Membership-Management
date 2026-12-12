@@ -21,14 +21,13 @@ Many small sports facilities still keep membership records on paper or in loose 
 
 ### 2.2 Intended Users
 
-- **Facility Staff:** add, search, update, and delete member records, and export reports.
-- **Store owner:** check membership status, total revenue from paid memberships, and create backups.
+- **Facility Staff & Owner:** add, search, update, and delete member records, export reports, Check membership status, total revenue from paid memberships, and create backups.
 
 ### 2.3 Objectives
 
 1. Store member records in an SQLite database with constraints that reject invalid data.
 2. Provide an interface that utilizes CRUD operations through a PyQt6 window.
-3. Validate input before saving: required fields, alphabetic name, exactly 11 digits for the contact number, valid and unique email address, and valid plan and payment status.
+3. Validate input before saving: required fields, alphabetic name, exactly 11 digits for the contact number, valid and email address, and valid plan and payment status.
 4. Calculate each member's expiry date from the chosen plan, show whether the membership is Active or Expired, and compute total revenue from Paid memberships.
 5. Provide database backup, report export, and activity logging functions.
 
@@ -46,7 +45,7 @@ Many small sports facilities still keep membership records on paper or in loose 
 | FR-08 | Calculate Revenue | `storage.total_revenue()` totals the fees of paid memberships grouped by plan |
 | FR-09 | Back up the database | The Backup button calls `files.create_backup()` and creates a copy of the data |
 | FR-10 | Export a Report | The Export Report button calls `files.export_report()` to create a text report. |
-| FR-11 | 	Record activity | Add, update, delete, backup, and report actions append messages to an activity log |
+| FR-11 | Record activity | Add, update, delete, backup, and report actions append messages to an activity log |
 | FR-12 | Display errors | PyQt message boxes for invalid input/database errors |
 
 ### 2.5 Input–Process–Output
