@@ -88,7 +88,7 @@ main.py
 |---|---|---|---|
 | MembershipApp | `selected_id`, `name_input`, `contact_input`, `email_input`, `plan_input`, `payment_input`, `search_input`, `table`, `revenue_label` | `__init__()`, `build_interface()`, `make_member_data()`, `add_member()`, `update_member()`, `delete_member()`, `select_member()`, `clear_form()`, `refresh_table()`, `make_backup()`, `make_report()` | Builds the main PyQt window and handles user actions |
 | storage | DATABASE_FILE, FIELDS, MEMBERSHIP_TYPES, PLANS | `get_connection()`, `initialize_database()`, `get_all_members()`, `get_member()`, `add_member()`, `update_member()`, `delete_member()`, `next_member_id()`, `total_revenue()`, `membership_status()` | Creates and accesses the SQLite database and performs membership operations |
-| validators | Validation rules and imported storage module | `validate_member()` | Checks required fields, formats, allowed values, and email uniqueness |
+| validators | Validation rules and imported storage module | `validate_member()` | Checks required fields, formats, allowed values, and valid email |
 | files | BACKUP_FILE, REPORT_FILE, LOG_FILE | `log_activity()`, `create_backup()`, `export_report()` | Creates backups, exports reports, and records activity. |
 | main | Imported application modules | `main()` | 	Initializes the database and launches the GUI. |
 
@@ -135,8 +135,6 @@ PyQt itself provides inherited framework behavior, but that should not be presen
 **Database file:** `members.db`  
 **Tables:** `members`
 
-A product can appear in multiple sales records. Each sale refers to one product through `product_code`.
-
 The database file is created in the same folder as storage.py. The `initialize_database()` function creates the members table if it does not already exist. The `main()` function calls storage.`load_members()` before starting the GUI; this initializes the database and retrieves the current records.
 
 ### 4.2 Data Dictionary
@@ -148,7 +146,7 @@ The database file is created in the same folder as storage.py. The `initialize_d
 | member_id | 	INTEGER | PRIMARY KEY | Unique identifier for each member|
 | name | TEXT | NOT NULL | Member's full name |
 | contact | TEXT | NOT NULL | Member's contact number |
-| email | TEXT | NOT NULL, COLLATE NOCASE | Member's email address; uniqueness is case-insensitive |
+| email | TEXT | NOT NULL, COLLATE NOCASE | Member's email address |
 | membership_type | TEXT | NOT NULL, CHECK | Membership plan; only Basic, Premium, or VIP is allowed |
 | start_date | TEXT | NOT NULL | Membership start date in YYYY-MM-DD format |
 | expiry_date | TEXT | NOT NULL | Membership expiry date in YYYY-MM-DD format|
@@ -245,8 +243,7 @@ The validate_member() function in validators.py checks the following:
 - The membership type must be Basic, Premium, or VIP.
 - Payment status must be Paid or Unpaid.
 - The | character is not allowed in the name, contact, or email.
-- An email address must not already belong to another member.
-The database also enforces non-null values, unique email addresses, and allowed membership/payment values through constraints.
+The database also enforces non-null values, valid email addresses, and allowed membership/payment values through constraints.
 
 ***Verification note***: During review of the supplied validators.py, the duplicate-email comparison compares the database's integer member_id value with a string version of existing_id. This can cause an existing member's own email address to be treated as a duplicate during an update. This should be corrected by comparing normalized string forms of both IDs, then retested before submission.
 
@@ -344,7 +341,7 @@ The actual callback depends on which button is being created in build_interface(
 ### 6.3 validators.py, files.py, and main.py
 | Function | Purpose |
 |---|---|
-| validators.validate_member(data, existing_id=None) | Returns an empty string if valid, otherwise an error message. existing_id excludes the member being edited from the duplicate-email check. |
+| validators.validate_member(data, existing_id=None) | Returns an empty string if valid, otherwise an error message. |
 | files.log_activity(message) | Appends a timestamped line to activity_log.txt (mode "a") |
 | files.create_backup() | Copies members.db to members_backup.db using SQLite's backup feature; a new backup replaces the previous one |
 | files.export_report() | Writes every member, their status, and the total revenue to members_report.txt (mode "w") |
@@ -355,7 +352,8 @@ The actual callback depends on which button is being created in build_interface(
 ### 7.1 Test Environment
 
 - Python version: Python 3.13.7
-- PyQt version: sqllite3(3.44.4)
+- PyQt6 version: PyQt6(6.12.1)
+- SQLlite version: sqllite3(3.44.4)
 - Operating system: Windows 10 Version 22H2
 - SQLite database: `members.db`
 - Test date: November 27, 2026
