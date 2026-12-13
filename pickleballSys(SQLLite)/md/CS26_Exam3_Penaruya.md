@@ -122,7 +122,7 @@ class MembershipApp(QMainWindow):
 ```
 MembershipApp inherits from PyQt6's QMainWindow. This allows the application window to use existing window behavior, such as setting its title, resizing, setting a central widget, and displaying the window. The call to `super().__init__()` runs the parent class constructor. There are no additional custom subclasses in the reviewed application.
 
-### 3.6 Polymorphism and Abstraction
+### 3.6 Polymorphism 
 
 Polymorphism allows objects of different classes to respond to the same method or interface in their own way. The reviewed project does not define multiple application classes that override the same custom method. Therefore, custom application-level polymorphism is not implemented in the current source.
 
