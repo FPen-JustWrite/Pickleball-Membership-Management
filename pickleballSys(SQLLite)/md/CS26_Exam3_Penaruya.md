@@ -27,7 +27,7 @@ Many small sports facilities still keep membership records on paper or in loose 
 
 1. Store member records in an SQLite database with constraints that reject invalid data.
 2. Provide an interface that utilizes CRUD operations through a PyQt6 window.
-3. Validate input before saving: required fields, alphabetic name, exactly 11 digits for the contact number, valid and email address, and valid plan and payment status.
+3. Validate input before saving: required fields, alphabetic name, exactly 11 digits for the contact number, valid email address, and valid plan and payment status.
 4. Calculate each member's expiry date from the chosen plan, show whether the membership is Active or Expired, and compute total revenue from Paid memberships.
 5. Provide database backup, report export, and activity logging functions.
 
